@@ -1,0 +1,2468 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>熊猫编辑器 · CnLang 中文编程 IDE</title>
+	<meta name="description" content="熊猫编辑器（PandaEditor）是专为 CnLang 编程语言打造的中文集成开发环境，内置 Python 运行时，支持语法高亮、智能补全、一键运行与打包 exe，附带 425 块中文积木。">
+	<meta name="theme-color" content="#1e1e1e">
+	<meta name="color-scheme" content="dark">
+	<meta property="og:title" content="熊猫编辑器 · CnLang 中文编程 IDE">
+	<meta property="og:description" content="用中文写代码，从入门到打包。编辑器、终端、转译器与积木编程装进一个窗口。">
+	<meta property="og:type" content="website">
+	<link rel="icon" href="data:image/svg+xml,%3Csvg version='1.1' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cpath d='M0 0 C0.68 8 -2.14 14.04 -7.19 20.19 C-15.39 28.96 -25.56 33.39 -37.47 34.16 C-50.41 34.56 -65.13 32.65 -75.5 24.38 C-78.53 21.49 -78.92 20.84 -79.31 16.69 C-78.94 12.33 -78.15 10.98 -75 8 C-70.49 5.09 -67.31 4.69 -62 5 C-58.57 5.99 -58.57 5.99 -55.12 7.31 C-53.9 7.77 -52.68 8.22 -51.42 8.69 C-49.46 9.44 -47.5 10.21 -45.55 11 C-34.89 15.1 -23.85 13.42 -13.5 9.31 C-9.19 7.34 -5.96 4.63 -2.53 1.39 C-1 0 -1 0 0 0 Z ' fill='%23000000' transform='translate(103,56)'/%3E%3Cpath d='M0 0 C3.54 1.61 6.28 3.48 9.41 5.75 C10.26 6.37 11.12 6.99 12 7.62 C12.78 8.22 13.57 8.81 14.38 9.41 C22.37 14.25 32.98 14.42 41.91 12.31 C47.64 10.19 52.34 6.91 57 3 C55 11.68 48.95 17.87 41.7 22.61 C33.55 26.8 26.95 28.62 17.75 28.38 C16.8 28.37 15.84 28.37 14.86 28.37 C9.86 28.31 5.68 27.96 1 26 C1 29.63 1 33.26 1 37 C-2.3 37 -5.6 37 -9 37 C-9 31.72 -9 26.44 -9 21 C-10.32 20.34 -11.64 19.68 -13 19 C-15.81 16.39 -16.01 14.95 -16.44 11.06 C-16.28 6.96 -14.98 4.89 -12 2 C-7.93 -0.71 -4.77 -0.63 0 0 Z ' fill='%23000000' transform='translate(43,89)'/%3E%3Cpath d='M0 0 C3.63 0 7.26 0 11 0 C11 18.15 11 36.3 11 55 C7.37 55 3.74 55 0 55 C-2.48 55.49 -2.48 55.49 -5 56 C-12.95 52.04 -19.14 45.32 -24 38 C-24.5 36.52 -24.5 36.52 -25 35 C-18.25 36.93 -13.36 40.59 -8 45 C-8.33 44.26 -8.66 43.52 -9 42.75 C-10.4 37.49 -10.16 32.41 -10 27 C-7.32 29.51 -5.35 31.76 -3.75 35.06 C-3.41 35.73 -3.08 36.41 -2.73 37.1 C-2 39 -2 39 -2 42 C-1.34 42 -0.68 42 0 42 C0 28.14 0 14.28 0 0 Z ' fill='%23659F3D' transform='translate(33,4)'/%3E%3Cpath d='M0 0 C3.3 0 6.6 0 10 0 C10 18.15 10 36.3 10 55 C7.03 54.67 4.06 54.34 1 54 C1.75 51.79 2.5 49.57 3.25 47.36 C3.49 46.58 3.74 45.8 4 45 C4.2 44.39 4.39 43.78 4.59 43.16 C5.19 40.01 5.09 36.95 5.06 33.75 C5.05 32.49 5.04 31.22 5.04 29.92 C5.02 28.96 5.01 27.99 5 27 C3.68 29.64 2.36 32.28 1 35 C0.67 35 0.34 35 0 35 C0 23.45 0 11.9 0 0 Z ' fill='%23000000' transform='translate(34,4)'/%3E%3Cpath d='M0 0 C4.88 0.45 7.44 1.64 11 5 C13.33 8.49 13.5 9.89 13 14 C11.31 16.44 11.31 16.44 9 18 C4.7 17.7 4.7 17.7 3 16 C2.82 14.44 2.68 12.88 2.56 11.31 C2.2 7.28 1.5 3.79 0 0 Z ' fill='%23000000' transform='translate(81,39)'/%3E%3Cpath d='M0 0 C2.34 1.02 2.34 1.02 4 2 C4 2.66 4 3.32 4 4 C3.3 4.33 2.6 4.65 1.88 4.99 C0.97 5.43 0.06 5.86 -0.88 6.31 C-1.78 6.74 -2.68 7.17 -3.62 7.61 C-6.26 8.92 -6.26 8.92 -8 12 C-10.5 12.38 -10.5 12.38 -13 12 C-15.17 8.75 -15.55 7.77 -15 4 C-11.84 -1.58 -5.66 -0.72 0 0 Z ' fill='%23000000' transform='translate(66,32)'/%3E%3Cpath d='M0 0 C4.09 -0.49 5.76 -0.15 9.31 2.06 C12.53 5.58 13.17 7.25 13 12 C11.19 15.44 11.19 15.44 9 18 C8.34 18 7.68 18 7 18 C6.77 16.82 6.55 15.65 6.31 14.44 C5.51 11.15 4.41 8.89 2.38 6.19 C0 3 0 3 0 0 Z ' fill='%23000000' transform='translate(96,16)'/%3E%3Cpath d='M0 0 C3.17 0.94 5.05 1.68 7.38 4 C7.38 4.66 7.38 5.32 7.38 6 C6.49 6.27 5.61 6.53 4.71 6.8 C3.55 7.16 2.38 7.51 1.19 7.88 C-0.54 8.4 -0.54 8.4 -2.29 8.93 C-5.13 9.84 -7.87 10.85 -10.62 12 C-10.45 7.47 -10.03 5.46 -7 2 C-3.62 0 -3.62 0 0 0 Z ' fill='%23000000' transform='translate(65.625,3)'/%3E%3Cpath d='M0 0 C4.85 0.29 4.85 0.29 7.19 2.19 C7.94 5.31 7.94 5.31 8.19 8.19 C5.19 10.19 5.19 10.19 1.69 10 C-1.81 9.19 -1.81 9.19 -3.81 7.94 C-4.81 6.19 -4.81 6.19 -4.56 3.56 C-3.51 0.23 -3.51 0.23 0 0 Z ' fill='%23000000' transform='translate(67.8125,47.8125)'/%3E%3C/svg%3E" type="image/svg+xml">
+	<noscript>
+		<style>
+            .reveal {
+                opacity: 1 !important;
+                transform: none !important;
+            }
+		</style>
+	</noscript>
+	<style>
+        :root {
+            --bg: #1e1e1e;
+            --bg-soft: #181818;
+            --panel: #252526;
+            --panel-2: #2d2d30;
+            --panel-3: #333337;
+            --line: #3c3c3c;
+            --line-soft: #2a2a2a;
+            --fg: #e8e8e8;
+            --fg-strong: #ffffff;
+            --dim: #a6a6a6;
+            --dim-2: #808080;
+            --accent: #0078d4;
+            --accent-hover: #1a8ce0;
+            --accent-soft: rgba(0, 120, 212, .16);
+            --accent-text: #6cb6ff;
+            --green: #4ec9b0;
+            --blue: #569cd6;
+            --yellow: #dcdcaa;
+            --orange: #ce9178;
+            --purple: #c586c0;
+            --radius-sm: 6px;
+            --radius: 10px;
+            --radius-lg: 16px;
+            --font: "Segoe UI", "Microsoft YaHei", "PingFang SC", system-ui, -apple-system, sans-serif;
+            --mono: "Cascadia Code", "Cascadia Mono", "Consolas", "Sarasa Mono SC", monospace;
+            --shadow-lg: 0 40px 80px -40px rgba(0, 0, 0, .85);
+            --max: 1240px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 84px;
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--fg);
+            font-family: var(--font);
+            font-size: 16px;
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+            text-rendering: optimizeLegibility;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        img,
+        svg {
+            display: block;
+        }
+
+        ::selection {
+            background: rgba(0, 120, 212, .42);
+            color: #fff;
+        }
+
+        :focus-visible {
+            outline: 2px solid var(--accent-text);
+            outline-offset: 3px;
+            border-radius: 4px;
+        }
+
+        .wrap {
+            width: 100%;
+            max-width: var(--max);
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .skip-link {
+            position: absolute;
+            left: -9999px;
+            top: 12px;
+            z-index: 200;
+            padding: 9px 16px;
+            border-radius: var(--radius-sm);
+            background: var(--accent);
+            color: #fff;
+            font-size: 13px;
+        }
+
+        .skip-link:focus {
+            left: 16px;
+        }
+
+        /* 导航 */
+        .nav {
+            position: sticky;
+            top: 0;
+            z-index: 60;
+            background: rgba(24, 24, 24, .74);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid transparent;
+            transition: border-color .2s ease, background .2s ease;
+        }
+
+        .nav.is-scrolled {
+            border-bottom-color: var(--line-soft);
+            background: rgba(24, 24, 24, .94);
+        }
+
+        .nav-inner {
+            height: 60px;
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--fg-strong);
+            font-size: 15px;
+            font-weight: 600;
+            letter-spacing: .2px;
+            white-space: nowrap;
+        }
+
+        .brand-logo {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 30px;
+            height: 30px;
+            padding: 3px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: rgba(255, 255, 255, .06);
+        }
+
+        .brand-logo svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .brand-badge {
+            padding: 1px 7px;
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            color: var(--dim);
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 0;
+        }
+
+        .links {
+            display: flex;
+            align-items: center;
+            gap: 2px;
+        }
+
+        .links a {
+            padding: 8px 11px;
+            border-radius: var(--radius-sm);
+            color: var(--dim);
+            font-size: 13.5px;
+            transition: color .15s ease, background .15s ease;
+        }
+
+        .links a:hover {
+            color: var(--fg-strong);
+            background: rgba(255, 255, 255, .05);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-left: auto;
+        }
+
+        .icon-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 34px;
+            height: 34px;
+            border: 1px solid transparent;
+            border-radius: var(--radius-sm);
+            color: var(--dim);
+            transition: color .15s ease, background .15s ease;
+        }
+
+        .icon-btn:hover {
+            color: var(--fg-strong);
+            background: rgba(255, 255, 255, .06);
+        }
+
+        .nav-toggle {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            width: 34px;
+            height: 34px;
+            padding: 0;
+            border: 1px solid var(--line);
+            border-radius: var(--radius-sm);
+            background: transparent;
+            color: var(--fg);
+            cursor: pointer;
+        }
+
+        .nav-toggle .close {
+            display: none;
+        }
+
+        .nav-toggle[aria-expanded="true"] .open {
+            display: none;
+        }
+
+        .nav-toggle[aria-expanded="true"] .close {
+            display: block;
+        }
+
+        .mobile-menu {
+            display: none;
+            max-height: 0;
+            overflow: hidden;
+            border-top: 1px solid transparent;
+            transition: max-height .3s ease, border-color .3s ease;
+        }
+
+        .mobile-menu.is-open {
+            max-height: 360px;
+            border-top-color: var(--line-soft);
+        }
+
+        .mobile-menu-inner {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            padding: 12px 24px 20px;
+        }
+
+        .mobile-menu-inner a {
+            padding: 10px 8px;
+            border-radius: var(--radius-sm);
+            color: var(--dim);
+            font-size: 14px;
+        }
+
+        .mobile-menu-inner a:hover {
+            color: var(--fg-strong);
+            background: rgba(255, 255, 255, .05);
+        }
+
+        .mobile-menu-inner .btn {
+            margin-top: 8px;
+        }
+
+        /* 按钮 */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            height: 40px;
+            padding: 0 18px;
+            border: 1px solid transparent;
+            border-radius: var(--radius-sm);
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: background .16s ease, border-color .16s ease, transform .16s ease, box-shadow .16s ease;
+        }
+
+        .btn:active {
+            transform: translateY(1px);
+        }
+
+        .btn-sm {
+            height: 34px;
+            padding: 0 14px;
+            font-size: 13px;
+        }
+
+        .btn-lg {
+            height: 48px;
+            padding: 0 26px;
+            font-size: 15px;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-hover);
+            transform: translateY(-1px);
+            box-shadow: 0 10px 26px -12px rgba(0, 120, 212, .9);
+        }
+
+        .btn-ghost {
+            border-color: var(--line);
+            background: rgba(255, 255, 255, .03);
+            color: var(--fg);
+        }
+
+        .btn-ghost:hover {
+            border-color: #5a5a5a;
+            background: rgba(255, 255, 255, .06);
+        }
+
+        /* Hero */
+        .hero {
+            position: relative;
+            overflow: hidden;
+            padding: clamp(64px, 9vw, 104px) 0 clamp(44px, 6vw, 64px);
+            text-align: center;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background: radial-gradient(50% 46% at 50% 0%, rgba(0, 120, 212, .24), transparent 72%),
+            radial-gradient(34% 34% at 82% 10%, rgba(78, 201, 176, .08), transparent 70%);
+        }
+
+        .hero-bg::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: linear-gradient(rgba(255, 255, 255, .035) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255, 255, 255, .035) 1px, transparent 1px);
+            background-size: 56px 56px;
+            mask-image: radial-gradient(60% 55% at 50% 18%, #000 8%, transparent 76%);
+            -webkit-mask-image: radial-gradient(60% 55% at 50% 18%, #000 8%, transparent 76%);
+            opacity: .55;
+        }
+
+        .hero-inner {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-copy {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 13px;
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            background: rgba(37, 37, 38, .78);
+            color: var(--dim);
+            font-size: 12.5px;
+            letter-spacing: .2px;
+        }
+
+        .eyebrow .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--green);
+            box-shadow: 0 0 0 3px rgba(78, 201, 176, .16);
+        }
+
+        .eyebrow .sep {
+            width: 1px;
+            height: 12px;
+            background: var(--line);
+        }
+
+        h1 {
+            margin: 22px auto 20px;
+            font-size: clamp(40px, 6.2vw, 72px);
+            line-height: 1.08;
+            font-weight: 700;
+            letter-spacing: -2px;
+            color: var(--fg-strong);
+        }
+
+        h1 .grad {
+            background: linear-gradient(100deg, #7cc4ff 0%, #9cdcfe 38%, #4ec9b0 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .lead {
+            max-width: 680px;
+            margin: 0 auto 30px;
+            color: var(--dim);
+            font-size: clamp(15.5px, 1.5vw, 17px);
+            line-height: 1.75;
+        }
+
+        .cta {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .cta-note {
+            margin: 0 0 48px;
+            color: var(--dim-2);
+            font-size: 12.5px;
+        }
+
+        /* 产品窗口 */
+        .hero-shot {
+            position: relative;
+            max-width: 1080px;
+            margin: 0 auto;
+            text-align: left;
+        }
+
+        .hero-shot::before {
+            content: "";
+            position: absolute;
+            inset: -10% -7% -16%;
+            background: radial-gradient(58% 58% at 50% 42%, rgba(0, 120, 212, .2), transparent 72%);
+            pointer-events: none;
+        }
+
+        /* 代码版产品窗口预览 */
+        .app-window {
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, .16);
+            border-radius: 12px;
+            background: linear-gradient(100deg, #667eea 0%, #764ba2 52%, #f093fb 100%);
+            box-shadow: var(--shadow-lg);
+            color: #e8e8e8;
+            font-family: var(--font);
+        }
+
+        .app-titlebar {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            height: 34px;
+            padding: 0 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, .14);
+            background: linear-gradient(100deg, rgba(102, 126, 234, .96), rgba(118, 75, 162, .96) 52%, rgba(240, 147, 251, .96));
+        }
+
+        .app-brand {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: #fff;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: .2px;
+            white-space: nowrap;
+        }
+
+        .app-brand svg {
+            width: 14px;
+            height: 14px;
+        }
+
+        .app-menu {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            color: rgba(255, 255, 255, .95);
+            font-size: 10.5px;
+            white-space: nowrap;
+        }
+
+        .app-controls {
+            display: flex;
+            gap: 2px;
+            margin-left: auto;
+            color: #fff;
+        }
+
+        .app-controls span {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 30px;
+            height: 26px;
+            border-radius: 3px;
+            font-size: 12px;
+        }
+
+        .app-body {
+            display: grid;
+            grid-template-columns: 108px minmax(0, 1.35fr) minmax(0, 1fr);
+            gap: 4px;
+            min-height: 540px;
+            padding: 4px;
+        }
+
+        .app-panel {
+            min-width: 0;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, .07);
+            border-radius: 6px;
+            background: #1e1f22;
+        }
+
+        .app-files {
+            padding: 7px 0;
+            font-size: 10.5px;
+        }
+
+        .app-tree-root,
+        .app-tree-row {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 9px;
+            color: #c9c9c9;
+            white-space: nowrap;
+        }
+
+        .app-tree-root {
+            color: #e8e8e8;
+            font-weight: 600;
+        }
+
+        .app-tree-row {
+            padding-left: 20px;
+            color: #a6a6a6;
+        }
+
+        .app-tree-row.active {
+            background: rgba(86, 156, 222, .14);
+            color: #fff;
+        }
+
+        .app-tree-chev {
+            flex: none;
+            width: 8px;
+            color: #858585;
+            font-size: 8px;
+            text-align: center;
+        }
+
+        .app-tree-icon {
+            position: relative;
+            flex: none;
+            width: 11px;
+            height: 9px;
+            border-radius: 2px;
+            background: #e2c08d;
+        }
+
+        .app-tree-icon::before {
+            content: "";
+            position: absolute;
+            left: 1px;
+            top: -2px;
+            width: 5px;
+            height: 3px;
+            border-radius: 2px 2px 0 0;
+            background: #e2c08d;
+        }
+
+        .app-file-dot {
+            flex: none;
+            width: 6px;
+            height: 6px;
+            border-radius: 1px;
+            background: #569cd6;
+        }
+
+        .app-file-dot.xml {
+            background: #4ec9b0;
+        }
+
+        .app-center {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            min-width: 0;
+        }
+
+        .app-editor-panel {
+            display: flex;
+            flex: 1;
+            flex-direction: column;
+            min-height: 400px;
+        }
+
+        .app-tabs {
+            display: flex;
+            align-items: flex-end;
+            height: 28px;
+            padding: 0 6px;
+            border-bottom: 1px solid #2a2a2a;
+            background: #1e1f22;
+        }
+
+        .app-tab {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            height: 24px;
+            padding: 0 9px;
+            border: 1px solid #333;
+            border-bottom: none;
+            border-radius: 4px 4px 0 0;
+            background: #252526;
+            color: #d8d8d8;
+            font-size: 10px;
+        }
+
+        .app-tab .close {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 13px;
+            height: 13px;
+            border-radius: 2px;
+            background: #c05046;
+            color: #fff;
+            font-size: 9px;
+            line-height: 1;
+        }
+
+        .app-editor {
+            display: grid;
+            flex: 1;
+            grid-template-columns: 34px 1fr;
+            padding: 9px 0;
+            overflow: hidden;
+            font-family: var(--mono);
+            font-size: 11.5px;
+            line-height: 1.95;
+        }
+
+        .app-gutter {
+            padding-right: 8px;
+            color: #858585;
+            text-align: right;
+            user-select: none;
+        }
+
+        .app-code {
+            margin: 0;
+            padding: 0 12px 0 6px;
+            overflow: hidden;
+            color: #d4d4d4;
+            white-space: pre;
+        }
+
+        .app-code .kw {
+            color: #569cd6;
+        }
+
+        .app-code .fn {
+            color: #dcdcaa;
+        }
+
+        .app-code .str {
+            color: #ce9178;
+        }
+
+        .app-code .num {
+            color: #b5cea8;
+        }
+
+        .app-code .var {
+            color: #9cdcfe;
+        }
+
+        .app-code .op {
+            color: #d4d4d4;
+        }
+
+        .app-terminal {
+            display: flex;
+            flex-direction: column;
+            height: 118px;
+        }
+
+        .app-term-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 26px;
+            padding: 0 10px;
+            border-bottom: 1px solid #2a2a2a;
+            color: #d8d8d8;
+            font-size: 10px;
+        }
+
+        .app-term-head .term-stop {
+            padding: 2px 9px;
+            border: 1px solid #3c3f41;
+            border-radius: 3px;
+            color: #8f8f8f;
+            font-size: 9px;
+        }
+
+        .app-term-body {
+            flex: 1;
+            margin: 0;
+            padding: 8px 10px;
+            color: #c9c9c9;
+            font-family: var(--mono);
+            font-size: 10.5px;
+            line-height: 1.8;
+            white-space: pre-wrap;
+        }
+
+        .app-term-body .prompt {
+            color: #4ec9b0;
+        }
+
+        .app-term-body .muted {
+            color: #6f7680;
+        }
+
+        .app-blockly {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .blockly-toolbar {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            padding: 5px 6px;
+            border-bottom: 1px solid #2a2a2a;
+            background: #252526;
+        }
+
+        .bl-btn {
+            padding: 4px 6px;
+            border: 1px solid #3c3f41;
+            border-radius: 3px;
+            background: #2d2d30;
+            color: #b8b8b8;
+            font-size: 8.5px;
+            white-space: nowrap;
+        }
+
+        .bl-btn.primary {
+            border-color: #3b6da8;
+            background: #3f6ea6;
+            color: #fff;
+        }
+
+        .bl-count {
+            margin-left: auto;
+            color: #8f8f8f;
+            font-size: 8.5px;
+            white-space: nowrap;
+        }
+
+        .blockly-target {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 5px 6px;
+            border-bottom: 1px solid #2a2a2a;
+            color: #9a9a9a;
+            font-size: 8.5px;
+        }
+
+        .target-label {
+            white-space: nowrap;
+        }
+
+        .target-path {
+            flex: 1;
+            min-width: 0;
+            padding: 3px 6px;
+            overflow: hidden;
+            border: 1px solid #3c3f41;
+            border-radius: 3px;
+            background: #2b2d30;
+            color: #b8b8b8;
+            font-family: var(--mono);
+            font-size: 8px;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .target-btn {
+            padding: 3px 6px;
+            border: 1px solid #3c3f41;
+            border-radius: 3px;
+            background: #2d2d30;
+            color: #b8b8b8;
+            font-size: 8px;
+            white-space: nowrap;
+        }
+
+        .blockly-workspace {
+            display: grid;
+            flex: 1;
+            grid-template-columns: 82px 1fr;
+            min-height: 0;
+        }
+
+        .blockly-toolbox {
+            overflow: hidden;
+            padding: 4px 0;
+            border-right: 1px solid #2a2a2a;
+            background: #252526;
+        }
+
+        .tool-cat {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 3px 6px;
+            color: #b8b8b8;
+            font-size: 8px;
+            white-space: nowrap;
+        }
+
+        .tool-cat i {
+            flex: none;
+            width: 3px;
+            height: 10px;
+            border-radius: 1px;
+        }
+
+        .tool-cat.sep {
+            height: 1px;
+            margin: 3px 6px;
+            padding: 0;
+            background: #3c3f41;
+        }
+
+        .blockly-canvas {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            padding: 14px 10px;
+            background-color: #1e1f22;
+            background-image: radial-gradient(rgba(255, 255, 255, .09) .7px, transparent .7px);
+            background-size: 12px 12px;
+        }
+
+        .blockly-stack {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 2px;
+            max-width: 92%;
+        }
+
+        .blk {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            padding: 5px 7px;
+            border-radius: 4px;
+            color: #fff;
+            font-size: 8.5px;
+            line-height: 1.3;
+            white-space: nowrap;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18),
+            inset 0 -2px 0 rgba(0, 0, 0, .18);
+        }
+
+        .blk .slot {
+            padding: 2px 5px;
+            border-radius: 3px;
+            background: rgba(255, 255, 255, .9);
+            color: #2a2a2a;
+            font-size: 8px;
+        }
+
+        .blk.output {
+            background: #6b7fd7;
+        }
+
+        .blk.if {
+            background: #8e6bc8;
+        }
+
+        .blk.repeat {
+            background: #5aa86a;
+        }
+
+        .blk.nested {
+            margin-left: 20px;
+        }
+
+        .blk.nested-2 {
+            margin-left: 36px;
+        }
+
+        .blockly-zoom {
+            position: absolute;
+            right: 8px;
+            bottom: 38px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .blockly-zoom span {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 18px;
+            height: 18px;
+            border: 1px solid #3c3f41;
+            border-radius: 50%;
+            background: #2d2d30;
+            color: #b8b8b8;
+            font-size: 9px;
+        }
+
+        .blockly-zoom svg,
+        .blockly-trash svg {
+            display: block;
+        }
+
+        .blockly-trash {
+            position: absolute;
+            right: 9px;
+            bottom: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 18px;
+            height: 20px;
+            border: 1px solid #3c3f41;
+            border-radius: 3px;
+            background: #2d2d30;
+            color: #8f8f8f;
+            font-size: 10px;
+        }
+
+        .app-status {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            height: 24px;
+            margin: 0 4px 4px;
+            padding: 0 10px;
+            border: 1px solid rgba(255, 255, 255, .07);
+            border-radius: 0 0 5px 5px;
+            background: #2b2d30;
+            color: #8f8f8f;
+            font-size: 9px;
+            white-space: nowrap;
+        }
+
+        .app-status span + span {
+            padding-left: 12px;
+            margin-left: 12px;
+            border-left: 1px solid #3c3f41;
+        }
+
+        .app-status .file-path {
+            max-width: 420px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .app-status .status-right {
+            color: #6cb6ff;
+        }
+
+        /* 数据条 */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            max-width: 1080px;
+            margin: 40px auto 0;
+            overflow: hidden;
+            border: 1px solid var(--line-soft);
+            border-radius: var(--radius);
+            background: rgba(37, 37, 38, .62);
+        }
+
+        .stat {
+            padding: 22px 16px;
+            text-align: center;
+            border-right: 1px solid var(--line-soft);
+        }
+
+        .stat:last-child {
+            border-right: 0;
+        }
+
+        .stat b {
+            display: block;
+            color: var(--fg-strong);
+            font-size: clamp(24px, 2.6vw, 34px);
+            font-weight: 700;
+            line-height: 1.2;
+            letter-spacing: -.8px;
+        }
+
+        .stat span {
+            display: block;
+            margin-top: 4px;
+            color: var(--dim-2);
+            font-size: 12.5px;
+        }
+
+        /* 通用区块 */
+        .section {
+            position: relative;
+            padding: clamp(64px, 8vw, 100px) 0;
+        }
+
+        .section-alt {
+            background: var(--bg-soft);
+            border-top: 1px solid var(--line-soft);
+            border-bottom: 1px solid var(--line-soft);
+        }
+
+        .section-head {
+            max-width: 760px;
+            margin: 0 auto clamp(36px, 5vw, 56px);
+            text-align: center;
+        }
+
+        .kicker {
+            display: inline-block;
+            margin-bottom: 14px;
+            color: var(--accent-text);
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+        }
+
+        .section-head h2,
+        .split-copy h2,
+        .download-copy h2 {
+            margin: 0 0 14px;
+            color: var(--fg-strong);
+            font-size: clamp(28px, 3.4vw, 40px);
+            line-height: 1.18;
+            font-weight: 600;
+            letter-spacing: -1px;
+        }
+
+        .section-head p,
+        .split-copy > p {
+            margin: 0;
+            color: var(--dim);
+            font-size: 16px;
+            line-height: 1.75;
+        }
+
+        /* 功能卡片 */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .card {
+            position: relative;
+            overflow: hidden;
+            padding: 26px 24px 28px;
+            border: 1px solid var(--line-soft);
+            border-radius: var(--radius);
+            background: var(--panel);
+            transition: border-color .18s ease, background .18s ease, transform .18s ease;
+        }
+
+        .card::before {
+            content: "";
+            position: absolute;
+            inset: 0 0 auto;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+            opacity: 0;
+            transition: opacity .18s ease;
+        }
+
+        .card:hover {
+            border-color: #454545;
+            background: var(--panel-2);
+            transform: translateY(-3px);
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .card .ico {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            margin-bottom: 18px;
+            border: 1px solid rgba(0, 120, 212, .25);
+            border-radius: 9px;
+            background: var(--accent-soft);
+            color: var(--accent-text);
+        }
+
+        .card h3 {
+            margin: 0 0 8px;
+            color: var(--fg-strong);
+            font-size: 16.5px;
+            font-weight: 600;
+            letter-spacing: -.2px;
+        }
+
+        .card p {
+            margin: 0;
+            color: var(--dim);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .card .tag {
+            display: inline-block;
+            margin-top: 16px;
+            color: var(--dim-2);
+            font-size: 11.5px;
+            letter-spacing: .04em;
+        }
+
+        /* 分栏特性 */
+        .split {
+            display: grid;
+            grid-template-columns: .95fr 1.05fr;
+            gap: clamp(36px, 6vw, 80px);
+            align-items: center;
+        }
+
+        .split-copy h2 {
+            font-size: clamp(28px, 3.2vw, 38px);
+        }
+
+        .checklist {
+            display: grid;
+            gap: 10px;
+            margin: 22px 0 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .checklist li {
+            position: relative;
+            padding-left: 26px;
+            color: var(--dim);
+            font-size: 14.5px;
+            line-height: 1.6;
+        }
+
+        .checklist li::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 4px;
+            width: 16px;
+            height: 16px;
+            border: 1px solid rgba(0, 120, 212, .4);
+            border-radius: 50%;
+            background: var(--accent-soft);
+        }
+
+        .checklist li::after {
+            content: "";
+            position: absolute;
+            left: 5px;
+            top: 8px;
+            width: 6px;
+            height: 3px;
+            border-left: 1.5px solid var(--accent-text);
+            border-bottom: 1.5px solid var(--accent-text);
+            transform: rotate(-45deg);
+        }
+
+        .block-stage {
+            position: relative;
+            overflow: hidden;
+            padding: 30px;
+            border: 1px solid var(--line-soft);
+            border-radius: var(--radius-lg);
+            background-color: var(--panel);
+            background-image: radial-gradient(rgba(255, 255, 255, .06) 1px, transparent 1px);
+            background-size: 18px 18px;
+        }
+
+        .block-stage::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(60% 60% at 20% 10%, rgba(0, 120, 212, .12), transparent 62%);
+            pointer-events: none;
+        }
+
+        .piece {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            width: fit-content;
+            max-width: 100%;
+            margin-bottom: 12px;
+            padding: 11px 16px;
+            border-radius: 8px;
+            color: #0d1117;
+            font-family: var(--mono);
+            font-size: 13px;
+            font-weight: 600;
+            box-shadow: inset 0 -2px 0 rgba(0, 0, 0, .18),
+            inset 0 1px 0 rgba(255, 255, 255, .28),
+            0 10px 20px -14px rgba(0, 0, 0, .8);
+        }
+
+        .piece.blue {
+            background: #6aa6da;
+        }
+
+        .piece.green {
+            background: #7bc47f;
+        }
+
+        .piece.amber {
+            background: #d7ba7d;
+        }
+
+        .piece.purple {
+            background: #c586c0;
+        }
+
+        .piece.lvl1 {
+            margin-left: 28px;
+        }
+
+        .piece.lvl2 {
+            margin-left: 56px;
+        }
+
+        .slot {
+            padding: 3px 9px;
+            border-radius: 5px;
+            background: rgba(13, 17, 23, .16);
+            color: #0d1117;
+            font-weight: 500;
+        }
+
+        .slot.light {
+            background: rgba(255, 255, 255, .82);
+            color: #1a1c20;
+        }
+
+        /* 代码对照 */
+        .compare {
+            position: relative;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .pane {
+            overflow: hidden;
+            border: 1px solid var(--line-soft);
+            border-radius: var(--radius);
+            background: var(--panel);
+        }
+
+        .pane header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 10px 16px;
+            border-bottom: 1px solid var(--line-soft);
+            background: var(--panel-2);
+            color: var(--dim);
+            font-size: 12.5px;
+        }
+
+        .pane header .file {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--fg);
+            font-family: var(--mono);
+            font-size: 12.5px;
+        }
+
+        .pane header .file-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 2px;
+            background: var(--blue);
+        }
+
+        .pane header .file-dot.py {
+            background: var(--green);
+        }
+
+        .badge {
+            padding: 2px 8px;
+            border: 1px solid rgba(78, 201, 176, .25);
+            border-radius: 999px;
+            background: rgba(78, 201, 176, .12);
+            color: var(--green);
+            font-size: 11px;
+        }
+
+        .badge.py {
+            border-color: rgba(86, 156, 214, .25);
+            background: rgba(86, 156, 214, .12);
+            color: var(--accent-text);
+        }
+
+        .pane pre {
+            margin: 0;
+            padding: 20px;
+            overflow-x: auto;
+            color: #d4d4d4;
+            font-family: var(--mono);
+            font-size: 13px;
+            line-height: 1.9;
+            tab-size: 4;
+        }
+
+        .pane .kw {
+            color: #569cd6;
+        }
+
+        .pane .ctl {
+            color: #c586c0;
+        }
+
+        .pane .fn {
+            color: #dcdcaa;
+        }
+
+        .pane .str {
+            color: #ce9178;
+        }
+
+        .pane .num {
+            color: #b5cea8;
+        }
+
+        .pane .op {
+            color: #d4d4d4;
+        }
+
+        .pane .cm {
+            color: #6a9955;
+            font-style: italic;
+        }
+
+        .pane .var {
+            color: #9cdcfe;
+        }
+
+        .compare-arrow {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 34px;
+            height: 34px;
+            border: 1px solid var(--line);
+            border-radius: 50%;
+            background: var(--panel-2);
+            color: var(--accent-text);
+            box-shadow: 0 0 0 6px var(--bg);
+            transform: translate(-50%, -50%);
+        }
+
+        /* 下载 */
+        .download-shell {
+            position: relative;
+            overflow: hidden;
+            padding: clamp(32px, 4.4vw, 52px);
+            border: 1px solid rgba(0, 120, 212, .3);
+            border-radius: var(--radius-lg);
+            background: radial-gradient(70% 120% at 50% 0%, rgba(0, 120, 212, .16), transparent 62%),
+            var(--panel);
+        }
+
+        .download-shell::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: linear-gradient(rgba(255, 255, 255, .03) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255, 255, 255, .03) 1px, transparent 1px);
+            background-size: 44px 44px;
+            mask-image: radial-gradient(60% 80% at 50% 0%, #000, transparent 76%);
+            -webkit-mask-image: radial-gradient(60% 80% at 50% 0%, #000, transparent 76%);
+            pointer-events: none;
+        }
+
+        .download-copy {
+            position: relative;
+            max-width: 640px;
+            margin: 0 auto clamp(28px, 4vw, 40px);
+            text-align: center;
+        }
+
+        .download-copy p {
+            margin: 0;
+            color: var(--dim);
+            font-size: 15.5px;
+        }
+
+        .dl {
+            position: relative;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .dl-card {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding: 24px;
+            border: 1px solid var(--line-soft);
+            border-radius: var(--radius);
+            background: rgba(30, 30, 30, .74);
+            transition: border-color .18s ease, background .18s ease, transform .18s ease;
+        }
+
+        .dl-card:hover {
+            border-color: var(--accent);
+            background: var(--panel-2);
+            transform: translateY(-2px);
+        }
+
+        .dl-card .top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .dl-card .tag {
+            color: var(--dim-2);
+            font-size: 11.5px;
+        }
+
+        .dl-card .rec {
+            padding: 2px 8px;
+            border: 1px solid rgba(0, 120, 212, .3);
+            border-radius: 999px;
+            background: var(--accent-soft);
+            color: var(--accent-text);
+            font-size: 11px;
+        }
+
+        .dl-card strong {
+            color: var(--fg-strong);
+            font-size: 19px;
+            font-weight: 600;
+            letter-spacing: -.2px;
+        }
+
+        .dl-card p {
+            margin: 0;
+            color: var(--dim);
+            font-size: 13.5px;
+            line-height: 1.65;
+        }
+
+        .dl-card .go {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 12px;
+            color: var(--accent-text);
+            font-size: 13.5px;
+            font-weight: 500;
+        }
+
+        .dl-card .go svg {
+            transition: transform .18s ease;
+        }
+
+        .dl-card:hover .go svg {
+            transform: translateX(3px);
+        }
+
+        .dl-meta {
+            position: relative;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px 18px;
+            margin: 24px 0 0;
+            padding: 0;
+            list-style: none;
+            color: var(--dim-2);
+            font-size: 12.5px;
+        }
+
+        .dl-meta li {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .dl-meta li::before {
+            content: "";
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: var(--dim-2);
+        }
+
+        /* 页脚 */
+        footer {
+            padding: 56px 0 30px;
+            border-top: 1px solid var(--line-soft);
+            background: var(--bg-soft);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.6fr repeat(3, 1fr);
+            gap: 40px;
+            padding-bottom: 36px;
+        }
+
+        .footer-brand p {
+            max-width: 320px;
+            margin: 14px 0 18px;
+            color: var(--dim-2);
+            font-size: 13.5px;
+            line-height: 1.7;
+        }
+
+        .footer-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .footer-badges span {
+            padding: 3px 8px;
+            border: 1px solid var(--line-soft);
+            border-radius: 999px;
+            color: var(--dim);
+            font-size: 11px;
+        }
+
+        .footer-col h3 {
+            margin: 0 0 14px;
+            color: var(--fg);
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .footer-col a {
+            display: block;
+            margin-bottom: 9px;
+            color: var(--dim-2);
+            font-size: 13px;
+            transition: color .15s ease;
+        }
+
+        .footer-col a:hover {
+            color: var(--fg);
+        }
+
+        .footer-bottom {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding-top: 24px;
+            border-top: 1px solid var(--line-soft);
+            color: var(--dim-2);
+            font-size: 12.5px;
+        }
+
+        /* 入场动画 */
+        .reveal {
+            opacity: 0;
+            transform: translateY(18px);
+            transition: opacity .6s cubic-bezier(.2, .7, .2, 1),
+            transform .6s cubic-bezier(.2, .7, .2, 1);
+        }
+
+        .reveal.is-in {
+            opacity: 1;
+            transform: none;
+        }
+
+        .features .card:nth-child(2) {
+            transition-delay: .05s;
+        }
+
+        .features .card:nth-child(3) {
+            transition-delay: .1s;
+        }
+
+        .features .card:nth-child(4) {
+            transition-delay: .05s;
+        }
+
+        .features .card:nth-child(5) {
+            transition-delay: .1s;
+        }
+
+        .features .card:nth-child(6) {
+            transition-delay: .15s;
+        }
+
+        @keyframes fade-up {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+            to {
+                opacity: 1;
+                transform: none;
+            }
+        }
+
+        .hero-copy > * {
+            animation: fade-up .65s cubic-bezier(.2, .7, .2, 1) both;
+        }
+
+        .hero-copy > *:nth-child(1) {
+            animation-delay: .04s;
+        }
+
+        .hero-copy > *:nth-child(2) {
+            animation-delay: .1s;
+        }
+
+        .hero-copy > *:nth-child(3) {
+            animation-delay: .16s;
+        }
+
+        .hero-copy > *:nth-child(4) {
+            animation-delay: .22s;
+        }
+
+        .hero-copy > *:nth-child(5) {
+            animation-delay: .28s;
+        }
+
+        .hero-shot {
+            animation: fade-up .8s cubic-bezier(.2, .7, .2, 1) .3s both;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            *,
+            *::before,
+            *::after {
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: .01ms !important;
+            }
+
+            .reveal {
+                opacity: 1;
+                transform: none;
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .features {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .split {
+                grid-template-columns: 1fr;
+                gap: 38px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .footer-brand {
+                grid-column: 1 / -1;
+            }
+        }
+
+        @media (max-width: 860px) {
+            .links {
+                display: none;
+            }
+
+            .nav-toggle {
+                display: inline-flex;
+            }
+
+            .mobile-menu {
+                display: block;
+            }
+
+            .app-body {
+                grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+                min-height: 500px;
+            }
+
+            .app-files {
+                display: none;
+            }
+
+            .compare {
+                grid-template-columns: 1fr;
+            }
+
+            .compare-arrow {
+                display: none;
+            }
+
+            .dl {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 760px) {
+            .app-body {
+                grid-template-columns: 1fr;
+            }
+
+            .app-blockly {
+                display: none;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .wrap {
+                padding: 0 18px;
+            }
+
+            .hero {
+                padding-top: 52px;
+            }
+
+            .nav-inner {
+                gap: 10px;
+            }
+
+            .brand {
+                gap: 8px;
+                font-size: 14px;
+            }
+
+            .brand-badge {
+                display: none;
+            }
+
+            .nav-actions {
+                gap: 4px;
+            }
+
+            .nav-actions .btn-sm {
+                padding: 0 11px;
+            }
+
+            h1 {
+                letter-spacing: -1px;
+            }
+
+            .app-titlebar {
+                gap: 10px;
+                padding: 0 8px;
+            }
+
+            .app-brand {
+                font-size: 11px;
+            }
+
+            .app-menu span:nth-child(n+4) {
+                display: none;
+            }
+
+            .app-status {
+                justify-content: flex-end;
+                font-size: 8.5px;
+            }
+
+            .app-status .file-path {
+                display: none;
+            }
+
+            .stats {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .stat {
+                border-bottom: 1px solid var(--line-soft);
+            }
+
+            .stat:nth-child(2n) {
+                border-right: 0;
+            }
+
+            .stat:nth-child(n+3) {
+                border-bottom: 0;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+
+            .app-body {
+                min-height: 380px;
+            }
+
+            .app-editor-panel {
+                min-height: 300px;
+            }
+
+            .app-editor {
+                font-size: 10.5px;
+            }
+
+            .app-terminal {
+                height: 104px;
+            }
+
+            .app-code {
+                padding-right: 8px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 28px;
+            }
+
+            .footer-brand {
+                grid-column: auto;
+            }
+
+            .cta .btn {
+                width: 100%;
+            }
+
+            .download-shell {
+                padding: 26px 18px;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .nav-actions .icon-btn {
+                display: none;
+            }
+        }
+	</style>
+</head>
+<body id="top">
+	<a class="skip-link" href="#main">跳到主要内容</a>
+	
+	<header class="nav" id="nav">
+		<div class="wrap nav-inner">
+			<a class="brand" href="#top" aria-label="熊猫编辑器首页">
+                <span class="brand-logo" aria-hidden="true">
+					<svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+					    <path d="M0 0 C0.68 8 -2.14 14.04 -7.19 20.19 C-15.39 28.96 -25.56 33.39 -37.47 34.16 C-50.41 34.56 -65.13 32.65 -75.5 24.38 C-78.53 21.49 -78.92 20.84 -79.31 16.69 C-78.94 12.33 -78.15 10.98 -75 8 C-70.49 5.09 -67.31 4.69 -62 5 C-58.57 5.99 -58.57 5.99 -55.12 7.31 C-53.9 7.77 -52.68 8.22 -51.42 8.69 C-49.46 9.44 -47.5 10.21 -45.55 11 C-34.89 15.1 -23.85 13.42 -13.5 9.31 C-9.19 7.34 -5.96 4.63 -2.53 1.39 C-1 0 -1 0 0 0 Z " fill="#FFFFFF" transform="translate(103,56)"/>
+					    <path d="M0 0 C3.54 1.61 6.28 3.48 9.41 5.75 C10.26 6.37 11.12 6.99 12 7.62 C12.78 8.22 13.57 8.81 14.38 9.41 C22.37 14.25 32.98 14.42 41.91 12.31 C47.64 10.19 52.34 6.91 57 3 C55 11.68 48.95 17.87 41.7 22.61 C33.55 26.8 26.95 28.62 17.75 28.38 C16.8 28.37 15.84 28.37 14.86 28.37 C9.86 28.31 5.68 27.96 1 26 C1 29.63 1 33.26 1 37 C-2.3 37 -5.6 37 -9 37 C-9 31.72 -9 26.44 -9 21 C-10.32 20.34 -11.64 19.68 -13 19 C-15.81 16.39 -16.01 14.95 -16.44 11.06 C-16.28 6.96 -14.98 4.89 -12 2 C-7.93 -0.71 -4.77 -0.63 0 0 Z " fill="#FFFFFF" transform="translate(43,89)"/>
+					    <path d="M0 0 C3.63 0 7.26 0 11 0 C11 18.15 11 36.3 11 55 C7.37 55 3.74 55 0 55 C-2.48 55.49 -2.48 55.49 -5 56 C-12.95 52.04 -19.14 45.32 -24 38 C-24.5 36.52 -24.5 36.52 -25 35 C-18.25 36.93 -13.36 40.59 -8 45 C-8.33 44.26 -8.66 43.52 -9 42.75 C-10.4 37.49 -10.16 32.41 -10 27 C-7.32 29.51 -5.35 31.76 -3.75 35.06 C-3.41 35.73 -3.08 36.41 -2.73 37.1 C-2 39 -2 39 -2 42 C-1.34 42 -0.68 42 0 42 C0 28.14 0 14.28 0 0 Z " fill="#659F3D" transform="translate(33,4)"/>
+					    <path d="M0 0 C3.3 0 6.6 0 10 0 C10 18.15 10 36.3 10 55 C7.03 54.67 4.06 54.34 1 54 C1.75 51.79 2.5 49.57 3.25 47.36 C3.49 46.58 3.74 45.8 4 45 C4.2 44.39 4.39 43.78 4.59 43.16 C5.19 40.01 5.09 36.95 5.06 33.75 C5.05 32.49 5.04 31.22 5.04 29.92 C5.02 28.96 5.01 27.99 5 27 C3.68 29.64 2.36 32.28 1 35 C0.67 35 0.34 35 0 35 C0 23.45 0 11.9 0 0 Z " fill="#FFFFFF" transform="translate(34,4)"/>
+					    <path d="M0 0 C4.88 0.45 7.44 1.64 11 5 C13.33 8.49 13.5 9.89 13 14 C11.31 16.44 11.31 16.44 9 18 C4.7 17.7 4.7 17.7 3 16 C2.82 14.44 2.68 12.88 2.56 11.31 C2.2 7.28 1.5 3.79 0 0 Z " fill="#FFFFFF" transform="translate(81,39)"/>
+					    <path d="M0 0 C2.34 1.02 2.34 1.02 4 2 C4 2.66 4 3.32 4 4 C3.3 4.33 2.6 4.65 1.88 4.99 C0.97 5.43 0.06 5.86 -0.88 6.31 C-1.78 6.74 -2.68 7.17 -3.62 7.61 C-6.26 8.92 -6.26 8.92 -8 12 C-10.5 12.38 -10.5 12.38 -13 12 C-15.17 8.75 -15.55 7.77 -15 4 C-11.84 -1.58 -5.66 -0.72 0 0 Z " fill="#FFFFFF" transform="translate(66,32)"/>
+					    <path d="M0 0 C4.09 -0.49 5.76 -0.15 9.31 2.06 C12.53 5.58 13.17 7.25 13 12 C11.19 15.44 11.19 15.44 9 18 C8.34 18 7.68 18 7 18 C6.77 16.82 6.55 15.65 6.31 14.44 C5.51 11.15 4.41 8.89 2.38 6.19 C0 3 0 3 0 0 Z " fill="#FFFFFF" transform="translate(96,16)"/>
+					    <path d="M0 0 C3.17 0.94 5.05 1.68 7.38 4 C7.38 4.66 7.38 5.32 7.38 6 C6.49 6.27 5.61 6.53 4.71 6.8 C3.55 7.16 2.38 7.51 1.19 7.88 C-0.54 8.4 -0.54 8.4 -2.29 8.93 C-5.13 9.84 -7.87 10.85 -10.62 12 C-10.45 7.47 -10.03 5.46 -7 2 C-3.62 0 -3.62 0 0 0 Z " fill="#FFFFFF" transform="translate(65.625,3)"/>
+					    <path d="M0 0 C4.85 0.29 4.85 0.29 7.19 2.19 C7.94 5.31 7.94 5.31 8.19 8.19 C5.19 10.19 5.19 10.19 1.69 10 C-1.81 9.19 -1.81 9.19 -3.81 7.94 C-4.81 6.19 -4.81 6.19 -4.56 3.56 C-3.51 0.23 -3.51 0.23 0 0 Z " fill="#FFFFFF" transform="translate(67.8125,47.8125)"/>
+					</svg>
+                </span>
+				熊猫编辑器
+			</a>
+			
+			<nav class="links" aria-label="主导航">
+				<a href="#features">功能</a>
+				<a href="#blocks">积木</a>
+				<a href="#compare">语法</a>
+				<a href="#download">下载</a>
+				<a href="https://github.com/cxfjh/panda-editor/blob/main/docs/USAGE.md" target="_blank" rel="noopener">文档</a>
+			</nav>
+			
+			<div class="nav-actions">
+				<a class="icon-btn" href="https://github.com/cxfjh/panda-editor" target="_blank" rel="noopener" aria-label="GitHub 仓库">
+					<svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+						<path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.4 7.4 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/>
+					</svg>
+				</a>
+				<a class="btn btn-primary btn-sm" href="#download">
+					下载
+					<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+						<path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13h10"/>
+					</svg>
+				</a>
+				<button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="打开菜单">
+					<svg class="open" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+						<path d="M4 7h16M4 12h16M4 17h16"/>
+					</svg>
+					<svg class="close" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+						<path d="m6 6 12 12M18 6 6 18"/>
+					</svg>
+				</button>
+			</div>
+		</div>
+		
+		<div class="mobile-menu" id="mobileMenu">
+			<div class="mobile-menu-inner">
+				<a href="#features">功能</a>
+				<a href="#blocks">积木</a>
+				<a href="#compare">语法</a>
+				<a href="#download">下载</a>
+				<a href="https://github.com/cxfjh/panda-editor/blob/main/docs/USAGE.md" target="_blank" rel="noopener">文档</a>
+				<a href="https://github.com/cxfjh/panda-editor" target="_blank" rel="noopener">GitHub 仓库</a>
+				<a class="btn btn-primary" href="#download">下载 v0.1.0</a>
+			</div>
+		</div>
+	</header>
+	
+	<main id="main">
+		<section class="hero">
+			<div class="hero-bg" aria-hidden="true"></div>
+			<div class="wrap hero-inner">
+				<div class="hero-copy">
+					<p class="eyebrow">
+						<span class="dot" aria-hidden="true"></span>
+						CnLang · 中文编程语言 IDE
+						<span class="sep" aria-hidden="true"></span>
+						v0.1.0
+					</p>
+					<h1>用中文写代码<br><span class="grad">从入门到打包</span></h1>
+					<p class="lead">
+						关键字、数据结构、函数定义，全部用中文书写。编辑器、终端、转译器与积木编程装进一个窗口，下载即用，无需额外配置环境。</p>
+					<div class="cta">
+						<a class="btn btn-primary btn-lg" href="#download">
+							下载 Windows 版
+							<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+								<path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13h10"/>
+							</svg>
+						</a>
+						<a class="btn btn-ghost btn-lg" href="#features">浏览功能</a>
+					</div>
+					<p class="cta-note">Windows 10 / 11 · 内置 Python 运行时 · GPL-3.0 免费开源</p>
+				</div>
+				
+				<div class="hero-shot">
+					<div class="app-window" role="img" aria-label="熊猫编辑器界面：渐变标题栏、左侧文件树、中间中文代码编辑器与终端、右侧积木编程面板、底部状态栏">
+						<div class="app-titlebar">
+							<div class="app-brand">
+								<svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+									<path d="M0 0 C0.68 8 -2.14 14.04 -7.19 20.19 C-15.39 28.96 -25.56 33.39 -37.47 34.16 C-50.41 34.56 -65.13 32.65 -75.5 24.38 C-78.53 21.49 -78.92 20.84 -79.31 16.69 C-78.94 12.33 -78.15 10.98 -75 8 C-70.49 5.09 -67.31 4.69 -62 5 C-58.57 5.99 -58.57 5.99 -55.12 7.31 C-53.9 7.77 -52.68 8.22 -51.42 8.69 C-49.46 9.44 -47.5 10.21 -45.55 11 C-34.89 15.1 -23.85 13.42 -13.5 9.31 C-9.19 7.34 -5.96 4.63 -2.53 1.39 C-1 0 -1 0 0 0 Z " fill="#000000" transform="translate(103,56)"/>
+									<path d="M0 0 C3.54 1.61 6.28 3.48 9.41 5.75 C10.26 6.37 11.12 6.99 12 7.62 C12.78 8.22 13.57 8.81 14.38 9.41 C22.37 14.25 32.98 14.42 41.91 12.31 C47.64 10.19 52.34 6.91 57 3 C55 11.68 48.95 17.87 41.7 22.61 C33.55 26.8 26.95 28.62 17.75 28.38 C16.8 28.37 15.84 28.37 14.86 28.37 C9.86 28.31 5.68 27.96 1 26 C1 29.63 1 33.26 1 37 C-2.3 37 -5.6 37 -9 37 C-9 31.72 -9 26.44 -9 21 C-10.32 20.34 -11.64 19.68 -13 19 C-15.81 16.39 -16.01 14.95 -16.44 11.06 C-16.28 6.96 -14.98 4.89 -12 2 C-7.93 -0.71 -4.77 -0.63 0 0 Z " fill="#000000" transform="translate(43,89)"/>
+									<path d="M0 0 C3.63 0 7.26 0 11 0 C11 18.15 11 36.3 11 55 C7.37 55 3.74 55 0 55 C-2.48 55.49 -2.48 55.49 -5 56 C-12.95 52.04 -19.14 45.32 -24 38 C-24.5 36.52 -24.5 36.52 -25 35 C-18.25 36.93 -13.36 40.59 -8 45 C-8.33 44.26 -8.66 43.52 -9 42.75 C-10.4 37.49 -10.16 32.41 -10 27 C-7.32 29.51 -5.35 31.76 -3.75 35.06 C-3.41 35.73 -3.08 36.41 -2.73 37.1 C-2 39 -2 39 -2 42 C-1.34 42 -0.68 42 0 42 C0 28.14 0 14.28 0 0 Z " fill="#659F3D" transform="translate(33,4)"/>
+									<path d="M0 0 C3.3 0 6.6 0 10 0 C10 18.15 10 36.3 10 55 C7.03 54.67 4.06 54.34 1 54 C1.75 51.79 2.5 49.57 3.25 47.36 C3.49 46.58 3.74 45.8 4 45 C4.2 44.39 4.39 43.78 4.59 43.16 C5.19 40.01 5.09 36.95 5.06 33.75 C5.05 32.49 5.04 31.22 5.04 29.92 C5.02 28.96 5.01 27.99 5 27 C3.68 29.64 2.36 32.28 1 35 C0.67 35 0.34 35 0 35 C0 23.45 0 11.9 0 0 Z " fill="#000000" transform="translate(34,4)"/>
+									<path d="M0 0 C4.88 0.45 7.44 1.64 11 5 C13.33 8.49 13.5 9.89 13 14 C11.31 16.44 11.31 16.44 9 18 C4.7 17.7 4.7 17.7 3 16 C2.82 14.44 2.68 12.88 2.56 11.31 C2.2 7.28 1.5 3.79 0 0 Z " fill="#000000" transform="translate(81,39)"/>
+									<path d="M0 0 C2.34 1.02 2.34 1.02 4 2 C4 2.66 4 3.32 4 4 C3.3 4.33 2.6 4.65 1.88 4.99 C0.97 5.43 0.06 5.86 -0.88 6.31 C-1.78 6.74 -2.68 7.17 -3.62 7.61 C-6.26 8.92 -6.26 8.92 -8 12 C-10.5 12.38 -10.5 12.38 -13 12 C-15.17 8.75 -15.55 7.77 -15 4 C-11.84 -1.58 -5.66 -0.72 0 0 Z " fill="#000000" transform="translate(66,32)"/>
+									<path d="M0 0 C4.09 -0.49 5.76 -0.15 9.31 2.06 C12.53 5.58 13.17 7.25 13 12 C11.19 15.44 11.19 15.44 9 18 C8.34 18 7.68 18 7 18 C6.77 16.82 6.55 15.65 6.31 14.44 C5.51 11.15 4.41 8.89 2.38 6.19 C0 3 0 3 0 0 Z " fill="#000000" transform="translate(96,16)"/>
+									<path d="M0 0 C3.17 0.94 5.05 1.68 7.38 4 C7.38 4.66 7.38 5.32 7.38 6 C6.49 6.27 5.61 6.53 4.71 6.8 C3.55 7.16 2.38 7.51 1.19 7.88 C-0.54 8.4 -0.54 8.4 -2.29 8.93 C-5.13 9.84 -7.87 10.85 -10.62 12 C-10.45 7.47 -10.03 5.46 -7 2 C-3.62 0 -3.62 0 0 0 Z " fill="#000000" transform="translate(65.625,3)"/>
+									<path d="M0 0 C4.85 0.29 4.85 0.29 7.19 2.19 C7.94 5.31 7.94 5.31 8.19 8.19 C5.19 10.19 5.19 10.19 1.69 10 C-1.81 9.19 -1.81 9.19 -3.81 7.94 C-4.81 6.19 -4.81 6.19 -4.56 3.56 C-3.51 0.23 -3.51 0.23 0 0 Z " fill="#000000" transform="translate(67.8125,47.8125)"/>
+								</svg>
+								熊猫编辑器
+							</div>
+							<div class="app-menu" aria-hidden="true">
+								<span>文件</span><span>编辑</span><span>代码</span><span>视图</span><span>编译</span><span>设置</span><span>插件</span><span>程序</span><span>帮助</span><span>关于</span>
+							</div>
+							<div class="app-controls" aria-hidden="true">
+								<span>─</span><span>□</span><span>✕</span>
+							</div>
+						</div>
+						
+						<div class="app-body">
+							<aside class="app-panel app-files">
+								<div class="app-tree-root"><span class="app-tree-chev">▾</span><span class="app-tree-icon"></span> demo
+								</div>
+								<div class="app-tree-row active"><span class="app-file-dot"></span> main.cn</div>
+								<div class="app-tree-row"><span class="app-file-dot xml"></span> main.xml</div>
+							</aside>
+							
+							<div class="app-center">
+								<div class="app-panel app-editor-panel">
+									<div class="app-tabs">
+										<span class="app-tab">main.cn <span class="close">×</span></span>
+									</div>
+									<div class="app-editor">
+										<div class="app-gutter" aria-hidden="true">1<br>2<br>3<br>4<br>5<br>6<br>7</div>
+										<pre class="app-code"><span class="kw">如果</span> <span class="var">真</span><span class="op">：</span>
+    <span class="fn">输出*</span><span class="op">（</span><span class="str">"条件成立"</span><span class="op">）</span>
+
+<span class="kw">遍历</span> <span class="var">循环项</span> <span class="kw">在</span> <span
+													class="fn">区间*</span><span class="op">（</span><span
+													class="num">10</span><span class="op">）：</span>
+    <span class="fn">输出*</span><span class="op">（</span><span class="var">循环项</span><span class="op">）</span>
+
+<span class="fn">输出*</span><span class="op">（</span><span class="str">"你好，世界！"</span><span
+													class="op">）</span></pre>
+									</div>
+								</div>
+								
+								<div class="app-panel app-terminal">
+									<div class="app-term-head">
+										<span>熊猫编辑器终端</span>
+										<span class="term-stop">停止</span>
+									</div>
+									<pre class="app-term-body"><span class="prompt">&gt;</span> 输入 帮助 查看可用命令
+<span class="muted">输入命令后按 Enter 执行…</span></pre>
+								</div>
+							</div>
+							
+							<aside class="app-panel app-blockly">
+								<div class="blockly-toolbar" aria-hidden="true">
+									<span class="bl-btn primary">保存积木</span>
+									<span class="bl-btn">另存积木</span>
+									<span class="bl-btn">加载积木</span>
+									<span class="bl-btn">搜索积木</span>
+									<span class="bl-btn">默认</span>
+									<span class="bl-btn">清空</span>
+									<span class="bl-count">当前积木数 10</span>
+								</div>
+								<div class="blockly-target" aria-hidden="true">
+									<span class="target-label">目标文件</span>
+									<span class="target-path">C:\PandaEditor\demo\main.cn</span>
+									<span class="target-btn">选择…</span>
+									<span class="target-btn">覆盖</span>
+								</div>
+								<div class="blockly-workspace">
+									<div class="blockly-toolbox" aria-hidden="true">
+										<span class="tool-cat"><i style="background:#6b7fd7"></i>输出与输入</span>
+										<span class="tool-cat"><i style="background:#d19a66"></i>变量</span>
+										<span class="tool-cat"><i style="background:#8e6bc8"></i>条件判断</span>
+										<span class="tool-cat"><i style="background:#5aa86a"></i>循环</span>
+										<span class="tool-cat"><i style="background:#d19a66"></i>数据与对象</span>
+										<span class="tool-cat"><i style="background:#c9a26a"></i>运算</span>
+										<span class="tool-cat"><i style="background:#c586c0"></i>函数与类</span>
+										<span class="tool-cat"><i style="background:#e07a5f"></i>异常处理</span>
+										<span class="tool-cat"><i style="background:#e2c08d"></i>模块与其它</span>
+										<span class="tool-cat sep"></span>
+										<span class="tool-cat"><i style="background:#6b7fd7"></i>内置函数</span>
+										<span class="tool-cat"><i style="background:#5aa86a"></i>画笔库</span>
+										<span class="tool-cat"><i style="background:#d19a66"></i>数学库</span>
+										<span class="tool-cat"><i style="background:#e2c08d"></i>随机库</span>
+										<span class="tool-cat"><i style="background:#569cd6"></i>系统库</span>
+										<span class="tool-cat"><i style="background:#4ec9b0"></i>路径库</span>
+									</div>
+									<div class="blockly-canvas" aria-hidden="true">
+										<div class="blockly-stack">
+											<div class="blk output">输出*（<span class="slot">文本 "你好，世界！"</span>）</div>
+											<div class="blk if">如果 <span class="slot">真 ▾</span> 那么</div>
+											<div class="blk output nested">输出*（<span class="slot">文本 "条件成立"</span>）
+											</div>
+											<div class="blk repeat">重复 <span class="slot">数字 10</span> 次</div>
+											<div class="blk output nested-2">输出*（<span class="slot">变量 循环项 ▾</span>）
+											</div>
+										</div>
+										<div class="blockly-zoom">
+											<span>+</span>
+											<span>−</span>
+											<span>
+                                                <svg width="9" height="9" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" aria-hidden="true">
+                                                    <path d="M3 1H1v2M7 1h2v2M3 9H1V7M7 9h2V7"/>
+                                                </svg>
+                                            </span>
+										</div>
+										<div class="blockly-trash">
+											<svg width="9" height="10" viewBox="0 0 10 11" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+												<path d="M2 3h6M4 3V2h2v1M3 3l.4 6h3.2L7 3"/>
+											</svg>
+										</div>
+									</div>
+								</div>
+							</aside>
+						</div>
+						
+						<div class="app-status" aria-hidden="true">
+							<span>行号: 1</span>
+							<span class="file-path">文件: C:\PandaEditor\demo\main.cn</span>
+							<span>版本: v0.1.0</span>
+							<span class="status-right">CnLang</span>
+						</div>
+					</div>
+					
+					<div class="stats">
+						<div class="stat"><b>425</b><span>块中文积木</span></div>
+						<div class="stat"><b>21</b><span>类函数库</span></div>
+						<div class="stat"><b>12</b><span>个标签页上限</span></div>
+						<div class="stat"><b>0</b><span>额外环境配置</span></div>
+					</div>
+				</div>
+			</div>
+		</section>
+		
+		<section class="section" id="features">
+			<div class="wrap">
+				<div class="section-head reveal">
+					<span class="kicker">Features</span>
+					<h2>一个窗口，写、跑、打包</h2>
+					<p>不用在编辑器、命令行和打包工具之间来回切换。</p>
+				</div>
+				
+				<div class="features">
+					<article class="card reveal">
+                        <span class="ico">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="m8 6-5 6 5 6M16 6l5 6-5 6M13 4l-2 16"/>
+                            </svg>
+                        </span>
+						<h3>中文语法高亮与补全</h3>
+						<p>关键字、字符串、注释完整着色；输入时按上下文提示变量、函数与库操作，减少记忆负担。</p>
+						<span class="tag">编辑体验</span>
+					</article>
+					
+					<article class="card reveal">
+                        <span class="ico">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M7 4v16l13-8-13-8Z"/>
+                            </svg>
+                        </span>
+						<h3>一键运行</h3>
+						<p>点一下就跑，可选终端内运行或弹出独立窗口。出错时用中文说明原因，并尽量定位到源码行。</p>
+						<span class="tag">运行调试</span>
+					</article>
+					
+					<article class="card reveal">
+                        <span class="ico">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M3 6h18M3 6v12a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6M8 3v3M16 3v3"/>
+                            </svg>
+                        </span>
+						<h3>打包成 exe</h3>
+						<p>内置打包流程，支持单文件或目录产物，可自定义图标、隐藏控制台、申请管理员权限。</p>
+						<span class="tag">发布交付</span>
+					</article>
+					
+					<article class="card reveal">
+                        <span class="ico">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true">
+                                <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+                                <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+                                <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+                                <path d="M14 17.5h7M17.5 14v7"/>
+                            </svg>
+                        </span>
+						<h3>积木编程</h3>
+						<p>425 块中文积木，拖拽拼装后一键生成 CnLang 代码，写入指定 .cn 文件，适合入门教学与快速搭结构。</p>
+						<span class="tag">可视化编程</span>
+					</article>
+					
+					<article class="card reveal">
+                        <span class="ico">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M4 5h6l2 2h8v12H4V5Z"/>
+                            </svg>
+                        </span>
+						<h3>文件树与多标签</h3>
+						<p>左侧文件树浏览项目，双击即开；最多 12 个标签并行编辑，退出后自动恢复上次打开的文件。</p>
+						<span class="tag">项目管理</span>
+					</article>
+					
+					<article class="card reveal">
+                        <span class="ico">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M8 9h8M8 13h5"/>
+                                <rect x="3" y="4" width="18" height="16" rx="2.5"/>
+                            </svg>
+                        </span>
+						<h3>内嵌终端</h3>
+						<p>命令历史翻页、目录切换、清屏；也能直接运行编辑器里的代码，或用中文命令安装 Python 库。</p>
+						<span class="tag">终端工具</span>
+					</article>
+				</div>
+			</div>
+		</section>
+		
+		<section class="section section-alt" id="blocks">
+			<div class="wrap split">
+				<div class="split-copy reveal">
+					<span class="kicker">Blocks</span>
+					<h2>不会写，就先拼</h2>
+					<p>9 类基础语法、12 类中文函数库、9 类内置扩展库。拼好之后一键转成 CnLang 代码，写进你指定的文件；覆盖已有内容前会先确认。</p>
+					<ul class="checklist">
+						<li>积木工作区可另存为 XML，下次打开自动恢复</li>
+						<li>支持覆盖或追加两种写入方式</li>
+						<li>积木区宽度可拖动，也能整体隐藏</li>
+					</ul>
+				</div>
+				
+				<div class="block-stage reveal" aria-label="积木拼装示例">
+					<div class="piece blue">
+						输出*<span class="slot light">"你好，世界！"</span>
+					</div>
+					<div class="piece green">
+						遍历<span class="slot light">水果名</span>在<span class="slot light">水果</span>
+					</div>
+					<div class="piece amber lvl1">
+						如果<span class="slot">长度*（水果名） &gt; 1</span>那么
+					</div>
+					<div class="piece blue lvl2">
+						输出*<span class="slot light">问候（水果名）</span>
+					</div>
+					<div class="piece purple lvl2">
+						返回<span class="slot light">"你好，" + 水果名</span>
+					</div>
+				</div>
+			</div>
+		</section>
+		
+		<section class="section" id="compare">
+			<div class="wrap">
+				<div class="section-head reveal">
+					<span class="kicker">Syntax</span>
+					<h2>中文写法，Python 内核</h2>
+					<p>代码最终转译成标准 Python 执行，既能用中文表达，也能用上完整的 Python 生态。</p>
+				</div>
+				
+				<div class="compare reveal">
+					<div class="pane">
+						<header>
+							<span class="file"><span class="file-dot"></span> code.cn</span>
+							<span class="badge">CnLang</span>
+						</header>
+						<pre>水果 <span class="op">=</span> <span class="op">【</span><span class="str">"苹果"</span><span
+								class="op">,</span> <span class="str">"香蕉"</span><span class="op">,</span> <span
+								class="str">"橙子"</span><span class="op">】</span>
+
+<span class="ctl">遍历</span> 水果名 <span class="ctl">在</span> 水果<span class="op">：</span>
+    <span class="ctl">如果</span> <span class="fn">长度*</span><span class="op">（</span>水果名<span class="op">）</span> <span
+									class="op">&gt;</span> <span class="num">1</span><span class="op">：</span>
+        <span class="fn">输出*</span><span class="op">（</span><span class="fn">问候</span><span class="op">（</span>水果名<span
+									class="op">））</span></pre>
+					</div>
+					
+					<div class="pane">
+						<header>
+							<span class="file"><span class="file-dot py"></span> code.py</span>
+							<span class="badge py">Python</span>
+						</header>
+						<pre>fruits <span class="op">=</span> <span class="op">[</span><span class="str">"苹果"</span><span
+								class="op">,</span> <span class="str">"香蕉"</span><span class="op">,</span> <span
+								class="str">"橙子"</span><span class="op">]</span>
+
+<span class="ctl">for</span> fruit <span class="ctl">in</span> fruits<span class="op">:</span>
+    <span class="ctl">if</span> <span class="fn">len</span><span class="op">(</span>fruit<span class="op">)</span> <span
+									class="op">&gt;</span> <span class="num">1</span><span class="op">:</span>
+        <span class="fn">print</span><span class="op">(</span><span class="fn">greet</span><span class="op">(</span>fruit<span
+									class="op">))</span></pre>
+					</div>
+					
+					<span class="compare-arrow" aria-hidden="true">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor"
+		                        stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 8h10M9 4l4 4-4 4"/>
+                        </svg>
+                    </span>
+				</div>
+			</div>
+		</section>
+		
+		<section class="section section-alt" id="download">
+			<div class="wrap">
+				<div class="download-shell reveal">
+					<div class="download-copy">
+						<span class="kicker">Download</span>
+						<h2>下载 v0.1.0</h2>
+						<p>内置 Python 运行时，解压即用，无需单独安装环境。</p>
+					</div>
+					
+					<div class="dl">
+						<a class="dl-card" href="https://github.com/cxfjh/panda-editor/releases/tag/v0.1.0" target="_blank" rel="noopener">
+                            <span class="top">
+                                <span class="tag">版本更新最快</span>
+                                <span class="rec">推荐</span>
+                            </span>
+							<strong>GitHub Releases</strong>
+							<p>可查看变更记录与历史版本，适合希望跟进最新进展的用户。</p>
+							<span class="go">
+                                前往下载
+                                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M3 8h10M9 4l4 4-4 4"/>
+                                </svg>
+                            </span>
+						</a>
+						
+						<a class="dl-card" href="https://yun.139.com/shareweb/#/w/i/2yA8QF20zEmdq" target="_blank" rel="noopener">
+                            <span class="top">
+                                <span class="tag">国内加速</span>
+                            </span>
+							<strong>移动云盘</strong>
+							<p>GitHub 访问较慢时使用，内容与 Releases 保持一致。</p>
+							<span class="go">
+                                前往下载
+                                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M3 8h10M9 4l4 4-4 4"/>
+                                </svg>
+                            </span>
+						</a>
+					</div>
+					
+					<ul class="dl-meta">
+						<li>Windows 10 / 11</li>
+						<li>内置 Python 运行时</li>
+						<li>GPL-3.0 开源</li>
+						<li>免费使用</li>
+					</ul>
+				</div>
+			</div>
+		</section>
+	</main>
+	
+	<footer>
+		<div class="wrap footer-grid">
+			<div class="footer-brand">
+				<a class="brand" href="#top">
+                    <span class="brand-logo" aria-hidden="true">
+						<svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+						    <path d="M0 0 C0.68 8 -2.14 14.04 -7.19 20.19 C-15.39 28.96 -25.56 33.39 -37.47 34.16 C-50.41 34.56 -65.13 32.65 -75.5 24.38 C-78.53 21.49 -78.92 20.84 -79.31 16.69 C-78.94 12.33 -78.15 10.98 -75 8 C-70.49 5.09 -67.31 4.69 -62 5 C-58.57 5.99 -58.57 5.99 -55.12 7.31 C-53.9 7.77 -52.68 8.22 -51.42 8.69 C-49.46 9.44 -47.5 10.21 -45.55 11 C-34.89 15.1 -23.85 13.42 -13.5 9.31 C-9.19 7.34 -5.96 4.63 -2.53 1.39 C-1 0 -1 0 0 0 Z " fill="#FFFFFF" transform="translate(103,56)"/>
+						    <path d="M0 0 C3.54 1.61 6.28 3.48 9.41 5.75 C10.26 6.37 11.12 6.99 12 7.62 C12.78 8.22 13.57 8.81 14.38 9.41 C22.37 14.25 32.98 14.42 41.91 12.31 C47.64 10.19 52.34 6.91 57 3 C55 11.68 48.95 17.87 41.7 22.61 C33.55 26.8 26.95 28.62 17.75 28.38 C16.8 28.37 15.84 28.37 14.86 28.37 C9.86 28.31 5.68 27.96 1 26 C1 29.63 1 33.26 1 37 C-2.3 37 -5.6 37 -9 37 C-9 31.72 -9 26.44 -9 21 C-10.32 20.34 -11.64 19.68 -13 19 C-15.81 16.39 -16.01 14.95 -16.44 11.06 C-16.28 6.96 -14.98 4.89 -12 2 C-7.93 -0.71 -4.77 -0.63 0 0 Z " fill="#FFFFFF" transform="translate(43,89)"/>
+						    <path d="M0 0 C3.63 0 7.26 0 11 0 C11 18.15 11 36.3 11 55 C7.37 55 3.74 55 0 55 C-2.48 55.49 -2.48 55.49 -5 56 C-12.95 52.04 -19.14 45.32 -24 38 C-24.5 36.52 -24.5 36.52 -25 35 C-18.25 36.93 -13.36 40.59 -8 45 C-8.33 44.26 -8.66 43.52 -9 42.75 C-10.4 37.49 -10.16 32.41 -10 27 C-7.32 29.51 -5.35 31.76 -3.75 35.06 C-3.41 35.73 -3.08 36.41 -2.73 37.1 C-2 39 -2 39 -2 42 C-1.34 42 -0.68 42 0 42 C0 28.14 0 14.28 0 0 Z " fill="#659F3D" transform="translate(33,4)"/>
+						    <path d="M0 0 C3.3 0 6.6 0 10 0 C10 18.15 10 36.3 10 55 C7.03 54.67 4.06 54.34 1 54 C1.75 51.79 2.5 49.57 3.25 47.36 C3.49 46.58 3.74 45.8 4 45 C4.2 44.39 4.39 43.78 4.59 43.16 C5.19 40.01 5.09 36.95 5.06 33.75 C5.05 32.49 5.04 31.22 5.04 29.92 C5.02 28.96 5.01 27.99 5 27 C3.68 29.64 2.36 32.28 1 35 C0.67 35 0.34 35 0 35 C0 23.45 0 11.9 0 0 Z " fill="#FFFFFF" transform="translate(34,4)"/>
+						    <path d="M0 0 C4.88 0.45 7.44 1.64 11 5 C13.33 8.49 13.5 9.89 13 14 C11.31 16.44 11.31 16.44 9 18 C4.7 17.7 4.7 17.7 3 16 C2.82 14.44 2.68 12.88 2.56 11.31 C2.2 7.28 1.5 3.79 0 0 Z " fill="#FFFFFF" transform="translate(81,39)"/>
+						    <path d="M0 0 C2.34 1.02 2.34 1.02 4 2 C4 2.66 4 3.32 4 4 C3.3 4.33 2.6 4.65 1.88 4.99 C0.97 5.43 0.06 5.86 -0.88 6.31 C-1.78 6.74 -2.68 7.17 -3.62 7.61 C-6.26 8.92 -6.26 8.92 -8 12 C-10.5 12.38 -10.5 12.38 -13 12 C-15.17 8.75 -15.55 7.77 -15 4 C-11.84 -1.58 -5.66 -0.72 0 0 Z " fill="#FFFFFF" transform="translate(66,32)"/>
+						    <path d="M0 0 C4.09 -0.49 5.76 -0.15 9.31 2.06 C12.53 5.58 13.17 7.25 13 12 C11.19 15.44 11.19 15.44 9 18 C8.34 18 7.68 18 7 18 C6.77 16.82 6.55 15.65 6.31 14.44 C5.51 11.15 4.41 8.89 2.38 6.19 C0 3 0 3 0 0 Z " fill="#FFFFFF" transform="translate(96,16)"/>
+						    <path d="M0 0 C3.17 0.94 5.05 1.68 7.38 4 C7.38 4.66 7.38 5.32 7.38 6 C6.49 6.27 5.61 6.53 4.71 6.8 C3.55 7.16 2.38 7.51 1.19 7.88 C-0.54 8.4 -0.54 8.4 -2.29 8.93 C-5.13 9.84 -7.87 10.85 -10.62 12 C-10.45 7.47 -10.03 5.46 -7 2 C-3.62 0 -3.62 0 0 0 Z " fill="#FFFFFF" transform="translate(65.625,3)"/>
+						    <path d="M0 0 C4.85 0.29 4.85 0.29 7.19 2.19 C7.94 5.31 7.94 5.31 8.19 8.19 C5.19 10.19 5.19 10.19 1.69 10 C-1.81 9.19 -1.81 9.19 -3.81 7.94 C-4.81 6.19 -4.81 6.19 -4.56 3.56 C-3.51 0.23 -3.51 0.23 0 0 Z " fill="#FFFFFF" transform="translate(67.8125,47.8125)"/>
+						</svg>
+                    </span>
+					熊猫编辑器
+				</a>
+				<p>面向 CnLang 编程语言的中文集成开发环境，把编码、运行、打包与积木编程放进一个窗口。</p>
+				<div class="footer-badges">
+					<span>Windows</span>
+					<span>GPL-3.0</span>
+					<span>Python 3.12+</span>
+				</div>
+			</div>
+			
+			<div class="footer-col">
+				<h3>产品</h3>
+				<a href="#features">功能</a>
+				<a href="#blocks">积木编程</a>
+				<a href="#compare">中文语法</a>
+				<a href="#download">下载</a>
+			</div>
+			
+			<div class="footer-col">
+				<h3>资源</h3>
+				<a href="https://github.com/cxfjh/panda-editor/blob/main/docs/USAGE.md" target="_blank" rel="noopener">使用教程</a>
+				<a href="https://github.com/cxfjh/panda-editor/blob/main/docs/CHANGELOG.md" target="_blank" rel="noopener">更新日志</a>
+				<a href="https://github.com/cxfjh/panda-editor" target="_blank" rel="noopener">GitHub 仓库</a>
+			</div>
+			
+			<div class="footer-col">
+				<h3>联系</h3>
+				<a href="mailto:2449579731@qq.com">2449579731@qq.com</a>
+				<a href="https://github.com/cxfjh" target="_blank" rel="noopener">作者 GitHub</a>
+				<a href="https://cxfjh.github.io" target="_blank" rel="noopener">官方网站</a>
+			</div>
+		</div>
+		
+		<div class="wrap footer-bottom">
+			<span>© 2026 熊猫编辑器 PandaEditor</span>
+			<span>Made with PySide6 · CnLang</span>
+		</div>
+	</footer>
+	
+	<script>
+        (() => {
+            const nav = document.getElementById("nav");
+            const onScroll = () => {
+                nav.classList.toggle("is-scrolled", window.scrollY > 8);
+            };
+            
+            onScroll();
+            window.addEventListener("scroll", onScroll, { passive: true });
+            
+            const toggle = document.getElementById("navToggle");
+            const menu = document.getElementById("mobileMenu");
+            
+            const closeMenu = () => {
+                toggle.setAttribute("aria-expanded", "false");
+                menu.classList.remove("is-open");
+            };
+            
+            toggle.addEventListener("click", () => {
+                const open = toggle.getAttribute("aria-expanded") === "true";
+                toggle.setAttribute("aria-expanded", String(!open));
+                menu.classList.toggle("is-open", !open);
+            });
+            
+            menu.querySelectorAll("a").forEach((link) => {
+                link.addEventListener("click", closeMenu);
+            });
+            
+            document.addEventListener("keydown", (event) => {
+                if (event.key === "Escape") {
+                    closeMenu();
+                }
+            });
+            
+            window.addEventListener("resize", () => {
+                if (window.innerWidth > 860) {
+                    closeMenu();
+                }
+            });
+            
+            const items = document.querySelectorAll(".reveal");
+            if (!("IntersectionObserver" in window)) {
+                items.forEach((el) => el.classList.add("is-in"));
+                return;
+            }
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("is-in");
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
+            
+            items.forEach((el) => observer.observe(el));
+        })();
+	</script>
+</body>
+</html>
